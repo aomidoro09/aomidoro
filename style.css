@@ -563,6 +563,7 @@ nav a:hover {
 }
 
 
+
 /* スマートフォン */
 @media screen and (max-width: 600px) {
 
@@ -582,10 +583,12 @@ nav a:hover {
         font-size: 9px;
     }
 
+
     /* HOME */
     .slide-dots {
         bottom: 25px;
     }
+
 
     /* GALLERY */
     .gallery-page {
@@ -601,33 +604,47 @@ nav a:hover {
         margin-bottom: 12px;
     }
 
+
     /* ABOUT */
     .about-page {
+        min-height: 100vh;
         padding: 130px 20px 60px;
     }
 
     .about-content {
-        grid-template-columns: 1fr;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 35px;
     }
 
+    .about-image {
+        width: 100%;
+        min-width: 0;
+    }
+
     .about-image img {
+        display: block;
         width: 100%;
         max-width: 450px;
         height: auto;
         margin: 0 auto;
     }
 
+    .about-text {
+        width: 100%;
+        max-width: 480px;
+    }
+
     .about-text h3 {
         font-size: 22px;
     }
+
 
     /* THOUGHTS */
     .about-thoughts {
         min-height: auto;
         margin-top: 35px;
         padding: 65px 15px;
-
         background-attachment: scroll;
     }
 
@@ -672,6 +689,7 @@ nav a:hover {
         margin-top: 35px;
     }
 
+
     /* LIGHTBOX */
     .lightbox-content {
         width: 90%;
@@ -691,11 +709,13 @@ nav a:hover {
         right: 8px;
     }
 
+
     /* BACK TO TOP */
     #back-to-top {
         right: 18px;
         bottom: 20px;
     }
+
 }
 
 
