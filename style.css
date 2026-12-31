@@ -184,6 +184,69 @@ nav a:hover {
 
 
 /* =========================
+   05. ABOUT PAGE
+========================= */
+
+.about-page {
+    min-height: 100vh;
+    padding: 130px 7% 80px;
+    background-color: #070707;
+}
+
+/* ページタイトル */
+.about-page > h2 {
+    margin-bottom: 50px;
+    font-size: 13px;
+    font-weight: normal;
+    letter-spacing: 5px;
+    color: #eeeeee;
+}
+
+/* 写真と文章 */
+.about-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 8%;
+}
+
+/* ABOUT写真 */
+.about-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ABOUT文章 */
+.about-text {
+    color: #eeeeee;
+    max-width: 480px;
+}
+
+.about-text h3 {
+    font-size: 25px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.about-text p {
+    font-size: 13px;
+    line-height: 2.2;
+    color: #cccccc;
+}
+
+/* CAMERA見出し */
+.about-text h4 {
+    margin-top: 45px;
+    margin-bottom: 15px;
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 3px;
+}
+
+
+/* =========================
    06. ABOUT - THOUGHTS
 ========================= */
 
@@ -196,9 +259,9 @@ nav a:hover {
 
     background-image: url("images/photo60.jpg");
     background-size: cover;
-    background-position: center;
+    background-position: center center;
     background-repeat: no-repeat;
-    background-attachment: fixed;
+    background-attachment: scroll;
 
     display: flex;
     justify-content: center;
@@ -221,6 +284,7 @@ nav a:hover {
     -webkit-backdrop-filter: blur(3px);
 
     color: #121111;
+
     opacity: 1;
     transform: translateY(0);
 
@@ -291,6 +355,7 @@ nav a:hover {
     margin-top: 45px;
     margin-bottom: 0;
 }
+
 
 /* =========================
    07. INSTAGRAM ICON
@@ -498,7 +563,6 @@ nav a:hover {
 }
 
 
-
 /* スマートフォン */
 @media screen and (max-width: 600px) {
 
@@ -547,6 +611,13 @@ nav a:hover {
         gap: 35px;
     }
 
+    .about-image img {
+        width: 100%;
+        max-width: 450px;
+        height: auto;
+        margin: 0 auto;
+    }
+
     .about-text h3 {
         font-size: 22px;
     }
@@ -557,10 +628,6 @@ nav a:hover {
         margin-top: 35px;
         padding: 65px 15px;
 
-        background-image: url("images/photo60.jpg");
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
         background-attachment: scroll;
     }
 
@@ -605,8 +672,6 @@ nav a:hover {
         margin-top: 35px;
     }
 
-
-
     /* LIGHTBOX */
     .lightbox-content {
         width: 90%;
@@ -625,7 +690,6 @@ nav a:hover {
     .lightbox-next {
         right: 8px;
     }
-
 
     /* BACK TO TOP */
     #back-to-top {
