@@ -1,0 +1,693 @@
+
+/* =========================
+   01. 共通設定
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #070707;
+    color: #eeeeee;
+    font-family: Arial, sans-serif;
+}
+
+
+/* =========================
+   02. 共通ヘッダー
+========================= */
+
+.navigation {
+    position: absolute;
+    z-index: 10;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navigation h1 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: 4px;
+    font-weight: normal;
+}
+
+.navigation h1 a {
+    color: #eeeeee;
+    text-decoration: none;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 3px;
+    transition: opacity 0.3s;
+}
+
+nav a:hover {
+    opacity: 0.6;
+}
+
+
+/* =========================
+   03. HOME PAGE
+========================= */
+
+.home-hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+}
+
+/* スライドショー */
+.slideshow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.slideshow .slide {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+}
+
+.slideshow .slide.active {
+    opacity: 1;
+}
+
+/* 写真の左右クリックエリア */
+.photo-click-area {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+}
+
+.photo-click-area button {
+    width: 50%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* スライド下部の丸ボタン */
+.slide-dots {
+    position: absolute;
+    z-index: 10;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.slide-dots .dot {
+    width: 5px;
+    height: 5px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.slide-dots .dot.active {
+    background: #ffffff;
+}
+
+
+/* =========================
+   04. GALLERY PAGE
+========================= */
+
+.gallery-page {
+    min-height: 100vh;
+    padding: 130px 3.5% 60px;
+    background-color: #070707;
+}
+
+/* ページタイトル */
+.gallery-title {
+    margin-bottom: 35px;
+}
+
+.gallery-title h2 {
+    font-size: 13px;
+    font-weight: normal;
+    letter-spacing: 5px;
+    color: #eeeeee;
+}
+
+/* 写真一覧 */
+.gallery-grid {
+    columns: 3;
+    column-gap: 16px;
+}
+
+.gallery-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 16px;
+    break-inside: avoid;
+}
+
+
+/* =========================
+   05. ABOUT PAGE
+========================= */
+
+.about-page {
+    min-height: 100vh;
+    padding: 130px 7% 80px;
+    background-color: #070707;
+}
+
+/* ページタイトル */
+.about-page > h2 {
+    margin-bottom: 50px;
+    font-size: 13px;
+    font-weight: normal;
+    letter-spacing: 5px;
+    color: #eeeeee;
+}
+
+/* 写真と文章 */
+.about-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 8%;
+}
+
+/* ABOUT写真 */
+.about-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ABOUT文章 */
+.about-text {
+    color: #eeeeee;
+    max-width: 480px;
+}
+
+.about-text h3 {
+    font-size: 25px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.about-text p {
+    font-size: 13px;
+    line-height: 2.2;
+    color: #cccccc;
+}
+
+/* CAMERA見出し */
+.about-text h4 {
+    margin-top: 45px;
+    margin-bottom: 15px;
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 3px;
+}
+
+
+/* =========================
+   06. ABOUT - THOUGHTS
+========================= */
+
+.about-thoughts {
+    position: relative;
+    width: 100vw;
+    min-height: 120vh;
+    margin: 60px 0 0 calc(50% - 50vw);
+    padding: 120px 3%;
+
+    background-image: url("images/photo60.JPG");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 半透明の文字背景 */
+.thoughts-panel {
+    position: relative;
+    width: 90%;
+    max-width: 1090px;
+    padding: 80px 9%;
+    border-radius: 1px;
+
+    font-family: "Yu Mincho", "游明朝",
+                 "Hiragino Mincho ProN", "Noto Serif JP", serif;
+
+    background: rgba(215, 206, 191, 0.833);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+
+    color: #121111;
+    opacity: 0;
+    transform: translateY(35px);
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+}
+
+/* 表示時のアニメーション */
+.thoughts-panel.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 見出し */
+.thoughts-panel .section-label {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #777777;
+    margin-bottom: 25px;
+}
+
+.thoughts-panel h2 {
+    font-size: 30px;
+    font-weight: normal;
+    letter-spacing: 5px;
+    color: #222222;
+    margin-bottom: 12px;
+}
+
+.thoughts-subtitle {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #777777;
+}
+
+/* 本文 */
+.thoughts-text {
+    max-width: 1100px;
+    margin-top: 45px;
+}
+
+.thoughts-text p {
+    font-size: 17px;
+    line-height: 2.6;
+    letter-spacing: 0.6px;
+    color: #222222;
+    margin-bottom: 25px;
+}
+
+.thoughts-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* 署名 */
+.thoughts-signature {
+    text-align: right;
+    font-family: inherit;
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: #555555;
+    margin-top: 45px;
+    margin-bottom: 0;
+}
+
+
+/* =========================
+   07. INSTAGRAM ICON
+========================= */
+
+/* アイコン共通 */
+.instagram-icon,
+.header-instagram {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 18px;
+    height: 18px;
+    border: 1.8px solid #eeeeee;
+    border-radius: 5px;
+    position: relative;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.instagram-icon::before,
+.header-instagram::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border: 1.8px solid #eeeeee;
+    border-radius: 50%;
+}
+
+.instagram-icon::after,
+.header-instagram::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #eeeeee;
+    border-radius: 50%;
+    top: 3px;
+    right: 3px;
+}
+
+.instagram-icon:hover,
+.header-instagram:hover {
+    opacity: 0.4;
+}
+
+/* ABOUTページのInstagram */
+.instagram-icon {
+    margin-top: 35px;
+}
+
+
+/* =========================
+   08. LIGHTBOX
+========================= */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.96);
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+/* 写真 */
+.lightbox-content {
+    width: 85%;
+    height: 85%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-content img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+/* 閉じるボタン */
+.lightbox-close {
+    position: absolute;
+    top: 25px;
+    right: 40px;
+    color: #ffffff;
+    background: none;
+    border: none;
+    font-size: 35px;
+    font-weight: 200;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+/* 左右の矢印 */
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ffffff;
+    background: none;
+    border: none;
+    font-size: 45px;
+    font-weight: 200;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.lightbox-prev:hover,
+.lightbox-next:hover,
+.lightbox-close:hover {
+    opacity: 0.5;
+}
+
+.lightbox-prev {
+    left: 25px;
+}
+
+.lightbox-next {
+    right: 25px;
+}
+
+
+/* =========================
+   09. BACK TO TOP
+========================= */
+
+#back-to-top {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    z-index: 900;
+    width: 35px;
+    height: 35px;
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    background: rgba(17, 17, 17, 0.7);
+
+    color: #eeeeee;
+    font-size: 18px;
+    font-weight: normal;
+
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s, visibility 0.4s, background 0.3s;
+}
+
+#back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+#back-to-top:hover {
+    background: #333333;
+}
+
+
+/* =========================
+   10. FOOTER
+========================= */
+
+.site-footer {
+    padding: 25px 20px;
+    text-align: center;
+    background-color: #070707;
+}
+
+.site-footer p {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #777777;
+}
+
+
+/* =========================
+   11. タブレット・スマートフォン
+========================= */
+
+/* タブレット */
+@media screen and (max-width: 900px) and (min-width: 601px) {
+    .gallery-page {
+        padding: 120px 2.5% 50px;
+    }
+
+    .gallery-grid {
+        column-gap: 12px;
+    }
+
+    .gallery-grid img {
+        margin-bottom: 12px;
+    }
+}
+
+/* スマートフォン */
+@media screen and (max-width: 600px) {
+
+    /* ヘッダー */
+   .navigation {
+    padding: 25px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+}
+    nav {
+        gap: 20px;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+
+    /* HOME */
+    .slide-dots {
+        bottom: 25px;
+    }
+
+    /* GALLERY */
+    .gallery-page {
+        padding: 120px 12px 40px;
+    }
+
+    .gallery-grid {
+        columns: 1;
+        column-gap: 0;
+    }
+
+    .gallery-grid img {
+        margin-bottom: 12px;
+    }
+
+    /* ABOUT */
+    .about-page {
+        padding: 130px 20px 60px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-text h3 {
+        font-size: 22px;
+    }
+
+  /* THOUGHTS */
+.about-thoughts {
+    min-height: auto;
+    margin-top: 35px;
+    padding: 65px 15px;
+    background-attachment: scroll;
+    background-position: center;
+}
+
+.thoughts-panel {
+    width: 100%;
+    max-width: 100%;
+    padding: 40px 25px;
+    border-radius: 4px;
+    background: rgba(245, 245, 240, 0.78);
+}
+
+.thoughts-panel .section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.thoughts-panel h2 {
+    font-size: 23px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.thoughts-subtitle {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.thoughts-text {
+    margin-top: 32px;
+}
+
+.thoughts-text p {
+    font-size: 13px;
+    line-height: 2.3;
+    letter-spacing: 0.3px;
+    margin-bottom: 22px;
+}
+
+.thoughts-signature {
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+    /* LIGHTBOX */
+    .lightbox-content {
+        width: 90%;
+        height: 80%;
+    }
+
+    .lightbox-close {
+        top: 15px;
+        right: 20px;
+    }
+
+    .lightbox-prev {
+        left: 8px;
+    }
+
+    .lightbox-next {
+        right: 8px;
+    }
+
+    /* BACK TO TOP */
+    #back-to-top {
+        right: 18px;
+        bottom: 20px;
+    }
+}
+
+
+/* =========================
+   12. 動きを抑える設定
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .thoughts-panel {
+        transition: none;
+    }
+}

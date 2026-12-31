@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GALLERY | aomidoro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navigation">
+    <h1><a href="index.html">aomidoro</a></h1>
+
+    <div class="header-right">
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="gallery.html">GALLERY</a>
+            <a href="about.html">ABOUT</a>
+        </nav>
+
+        <a href="https://www.instagram.com/_spirogyra/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="header-instagram"
+           aria-label="Instagram">
+            <span></span>
+        </a>
+    </div>
+</header>
+
+    <main class="gallery-page">
+
+        <div class="gallery-title">
+            <h2>GALLERY</h2>
+        </div>
+
+        <div class="gallery-grid">
+           <img src="images/photo1.jpg" alt="写真1" decoding="async">
+            <img src="images/photo2.jpg" alt="写真2" decoding="async">
+            <img src="images/photo3.jpg" alt="写真3" decoding="async">
+            <img src="images/photo4.jpg" alt="写真4" decoding="async">
+            <img src="images/photo5.jpg" alt="写真5" decoding="async">
+            <img src="images/photo6.jpg" alt="写真6" decoding="async">
+            <img src="images/photo8.jpg" alt="写真8">
+            <img src="images/photo9.jpg" alt="写真9">
+            <img src="images/photo10.jpg" alt="写真10">
+            <img src="images/photo11.jpg" alt="写真11">
+            <img src="images/photo12.jpg" alt="写真12">
+            <img src="images/photo13.jpg" alt="写真13">
+            <img src="images/photo14.jpg" alt="写真14">
+            <img src="images/photo15.jpg" alt="写真15">
+            <img src="images/photo16.jpg" alt="写真16">
+            <img src="images/photo17.jpg" alt="写真17">
+            <img src="images/photo18.jpg" alt="写真18">
+            <img src="images/photo19.jpg" alt="写真19">
+            <img src="images/photo20.jpg" alt="写真20">
+            <img src="images/photo21.jpg" alt="写真21">
+            <img src="images/photo22.jpg" alt="写真22">
+            <img src="images/photo23.jpg" alt="写真23">
+            <img src="images/photo24.jpg" alt="写真24">
+            <img src="images/photo25.jpg" alt="写真25">
+            <img src="images/photo26.jpg" alt="写真26">
+            <img src="images/photo27.jpg" alt="写真27">
+            <img src="images/photo28.jpg" alt="写真28">
+            <img src="images/photo29.jpg" alt="写真29">
+            <img src="images/photo30.jpg" alt="写真30">
+            <img src="images/photo31.jpg" alt="写真31">
+            <img src="images/photo32.jpg" alt="写真32">
+            <img src="images/photo33.jpg" alt="写真33">
+            <img src="images/photo34.jpg" alt="写真34">
+            <img src="images/photo35.jpg" alt="写真35">
+            <img src="images/photo36.jpg" alt="写真36">
+            <img src="images/photo37.jpg" alt="写真37">
+            <img src="images/photo38.jpg" alt="写真38">
+            <img src="images/photo39.jpg" alt="写真39">
+            <img src="images/photo40.jpg" alt="写真40">
+            <img src="images/photo41.jpg" alt="写真41">
+            <img src="images/photo42.jpg" alt="写真42">
+            <img src="images/photo43.jpg" alt="写真43">
+            <img src="images/photo44.jpg" alt="写真44">
+            <img src="images/photo45.jpg" alt="写真45">
+            <img src="images/photo46.jpg" alt="写真46">
+            <img src="images/photo47.jpg" alt="写真47">
+            <img src="images/photo48.jpg" alt="写真48">
+            <img src="images/photo49.jpg" alt="写真49">
+            <img src="images/photo50.jpg" alt="写真50">
+            <img src="images/photo51.jpg" alt="写真51">
+            <img src="images/photo52.jpg" alt="写真52">
+            <img src="images/photo53.jpg" alt="写真53">
+            <img src="images/photo54.jpg" alt="写真54">
+            <img src="images/photo55.jpg" alt="写真55">
+            <img src="images/photo56.jpg" alt="写真56">
+            <img src="images/photo57.jpg" alt="写真57">
+            <img src="images/photo58.jpg" alt="写真58">
+            <img src="images/photo59.jpg" alt="写真59">
+            <img src="images/photo60.jpg" alt="写真60">
+                </div>
+
+    </main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+
+    <button class="lightbox-close" id="lightbox-close" aria-label="閉じる">
+        ×
+    </button>
+
+    <button class="lightbox-prev" id="lightbox-prev" aria-label="前の写真">
+        ‹
+    </button>
+
+    <div class="lightbox-content">
+        <img src="" alt="" id="lightbox-image">
+    </div>
+
+    <button class="lightbox-next" id="lightbox-next" aria-label="次の写真">
+        ›
+    </button>
+
+</div>
+
+<script>
+const galleryImages = document.querySelectorAll(".gallery-grid img");
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightbox-image");
+
+const closeButton = document.getElementById("lightbox-close");
+const prevButton = document.getElementById("lightbox-prev");
+const nextButton = document.getElementById("lightbox-next");
+
+let currentIndex = 0;
+
+// 写真を表示
+function showLightbox(index) {
+    currentIndex = (index + galleryImages.length) % galleryImages.length;
+
+    lightboxImage.src = galleryImages[currentIndex].src;
+    lightboxImage.alt = galleryImages[currentIndex].alt;
+
+    lightbox.classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+// 閉じる
+function closeLightbox() {
+    lightbox.classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+// 次の写真
+function nextImage() {
+    showLightbox(currentIndex + 1);
+}
+
+// 前の写真
+function prevImage() {
+    showLightbox(currentIndex - 1);
+}
+
+// 写真をクリック
+galleryImages.forEach((img, index) => {
+    img.style.cursor = "pointer";
+
+    img.addEventListener("click", () => {
+        showLightbox(index);
+    });
+});
+
+// ボタン操作
+closeButton.addEventListener("click", closeLightbox);
+nextButton.addEventListener("click", nextImage);
+prevButton.addEventListener("click", prevImage);
+
+// 背景をクリックして閉じる
+lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) {
+        closeLightbox();
+    }
+});
+
+// キーボード操作
+document.addEventListener("keydown", (event) => {
+    if (!lightbox.classList.contains("active")) return;
+
+    if (event.key === "Escape") {
+        closeLightbox();
+    }
+
+    if (event.key === "ArrowRight") {
+        nextImage();
+    }
+
+    if (event.key === "ArrowLeft") {
+        prevImage();
+    }
+});
+</script>
+
+<footer class="site-footer">
+    <p>© 2027 aomidoro</p>
+</footer>
+
+<!-- ページ上部へ戻るボタン -->
+<button id="back-to-top" aria-label="ページ上部へ戻る">
+    ↑
+</button>
+
+<script>
+const backToTop = document.getElementById("back-to-top");
+
+// スクロールするとボタンを表示
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 300) {
+        backToTop.classList.add("visible");
+    } else {
+        backToTop.classList.remove("visible");
+    }
+});
+
+// クリックするとページ上部へ戻る
+backToTop.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+</script>
+
+</body>
+</html>

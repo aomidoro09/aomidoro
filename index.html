@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aomidoro | Photography</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <div class="home-hero">
+
+        <!-- 写真4枚 -->
+        <div class="slideshow">
+            <img src="images/photo01.jpg" class="slide active" alt="写真1">
+            <img src="images/photo02.jpg" class="slide" alt="写真2">
+            <img src="images/photo03.jpg" class="slide" alt="写真3">
+            <img src="images/photo04.jpg" class="slide" alt="写真4">
+        </div>
+
+        <!-- 写真の左右クリックエリア -->
+        <div class="photo-click-area">
+            <button id="prev-photo" aria-label="前の写真"></button>
+            <button id="next-photo" aria-label="次の写真"></button>
+        </div>
+
+        <!-- ナビゲーション -->
+       <header class="navigation">
+    <h1><a href="index.html">aomidoro</a></h1>
+
+    <div class="header-right">
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="gallery.html">GALLERY</a>
+            <a href="about.html">ABOUT</a>
+        </nav>
+
+        <a href="https://www.instagram.com/_spirogyra/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="header-instagram"
+           aria-label="Instagram">
+            <span></span>
+        </a>
+    </div>
+</header>
+
+        <!-- 下部の丸ボタン -->
+        <div class="slide-dots">
+            <button class="dot active" data-slide="0" aria-label="写真1"></button>
+            <button class="dot" data-slide="1" aria-label="写真2"></button>
+            <button class="dot" data-slide="2" aria-label="写真3"></button>
+            <button class="dot" data-slide="3" aria-label="写真4"></button>
+        </div>
+
+    </div>
+
+    <!-- スライド切り替え -->
+    <script>
+        const slides = document.querySelectorAll(".slide");
+        const dots = document.querySelectorAll(".dot");
+
+        let currentSlide = 0;
+        let timer;
+
+        function showSlide(index) {
+            slides[currentSlide].classList.remove("active");
+            dots[currentSlide].classList.remove("active");
+
+            currentSlide = (index + slides.length) % slides.length;
+
+            slides[currentSlide].classList.add("active");
+            dots[currentSlide].classList.add("active");
+
+            resetTimer();
+        }
+
+        function resetTimer() {
+            clearInterval(timer);
+
+            timer = setInterval(() => {
+                showSlide(currentSlide + 1);
+            }, 5000);
+        }
+
+        // 丸ボタンで切り替え
+        dots.forEach(dot => {
+            dot.addEventListener("click", () => {
+                showSlide(Number(dot.dataset.slide));
+            });
+        });
+
+        // 左側をクリックすると前の写真
+        document.getElementById("prev-photo").addEventListener("click", () => {
+            showSlide(currentSlide - 1);
+        });
+
+        // 右側をクリックすると次の写真
+        document.getElementById("next-photo").addEventListener("click", () => {
+            showSlide(currentSlide + 1);
+        });
+
+        resetTimer();
+    </script>
+
+</body>
+</html>

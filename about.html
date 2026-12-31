@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABOUT | aomidoro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ナビゲーション -->
+    <header class="navigation">
+        <h1><a href="index.html">aomidoro</a></h1>
+
+        <div class="header-right">
+            <nav>
+                <a href="index.html">HOME</a>
+                <a href="gallery.html">GALLERY</a>
+                <a href="about.html">ABOUT</a>
+            </nav>
+
+            <a href="https://www.instagram.com/_spirogyra/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="header-instagram"
+               aria-label="Instagram">
+                <span></span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ABOUT -->
+    <main class="about-page">
+
+        <h2>ABOUT</h2>
+
+        <div class="about-content">
+
+            <!-- プロフィール写真 -->
+            <div class="about-image">
+                <img src="images/photo0.jpg" alt="プロフィール写真">
+            </div>
+
+            <!-- プロフィール文章 -->
+            <div class="about-text">
+
+                <h3>aomidoro</h3>
+
+                <p>
+                    2005年生まれ、21歳。
+                    日常の何気ない風景や、旅先で目に留まった景色を撮影しています。
+                </p>
+
+                <h4>CAMERA</h4>
+
+                <p>Canon EOS 90D</p>
+                <p>Canon EOS 5D Mark II</p>
+
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/_spirogyra/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="instagram-icon"
+                   aria-label="Instagram">
+                    <span></span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+<section class="about-thoughts">
+    <div class="thoughts-panel">
+        <p class="section-label">THOUGHTS</p>
+        <h2>在ること</h2>
+        <span class="thoughts-subtitle">Being / Existence</span>
+
+        <div class="thoughts-text">
+            <p>私がファインダーを覗くときに心に留めているのは、「在りはするけれど、意識しなければ素通りしてしまうもの」です。</p>
+
+            <p>目を見張るような絶景は、こちらが意識せずとも強く印象に残ります。一方で、朝昼夕と移ろう光の表情や、主張せずともそこに息づくものの繊細さは、気ぜわしい日常の中で簡単に見過ごされてしまいます。</p>
+
+            <p>「わかりやすい」ものの陰に隠れた、目には留まりにくいもの。そうしたものの中にこそ、私たちの豊かな感性が宿っているのではないかと思います。</p>
+
+            <p>ここに収めた写真が、それらをどこまで捉えられているかはわかりません。それでも、これまで撮り重ねてきた写真を通して、そうした自分の視点を残しておきたいと思います。</p>
+       
+            <p class="thoughts-signature">aomidoro</p>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <p>© 2027 aomidoro</p>
+</footer>
+
+<script>
+const thoughtsPanel = document.querySelector(".thoughts-panel");
+
+if (thoughtsPanel) {
+    thoughtsPanel.classList.add("reveal-ready");
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+
+    observer.observe(thoughtsPanel);
+}
+</script>
+
+</body>
+</html>
